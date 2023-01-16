@@ -14,4 +14,4 @@ Welcome to the fpki-firefox-extension wiki!
 ### What does the map server do?
 
 ## Legacy Mode
-## What is the legacy mode?
+### What is the legacy mode?
