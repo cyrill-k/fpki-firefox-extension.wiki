@@ -4,4 +4,6 @@ wip
 
 # What are ideas to tackle this?
 
-wip
+- cache more
+- onion routing
+- stapling from the web server itself
