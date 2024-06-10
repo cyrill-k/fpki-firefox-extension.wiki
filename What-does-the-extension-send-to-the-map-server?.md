@@ -1,3 +1,5 @@
+_Disclaimer: We are aware ... The current focus is on ..._
+
 # What is gathered by the extension?
 If you dump the memory of the extension you would find ...
 
