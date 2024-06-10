@@ -11,3 +11,5 @@ If you dump the memory of the extension you would find ...
 - cache more
 - onion routing
 - stapling from the web server itself
+
+# What permissions does the extension need and why?
