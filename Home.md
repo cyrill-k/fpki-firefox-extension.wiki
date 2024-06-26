@@ -93,3 +93,35 @@ If no policy exists for a domain, the extension switches to the legacy mode.
 In legacy mode, the user decides based on all existing certificates for this domain and the user's trust preference whether to accept or reject the certificate received during the TLS connection.
 The advantage of legacy mode is that it can be used today, i.e., neither the CAs, CT log servers, nor web servers must be changed to adjusted.
 The disadvantage is that the legacy validation is not 100% accurate and there can be false positives (i.e., spurious warnings), which must be handled by the user.
+
+# Privacy and user data
+## Data Access
+The F-PKI extension requires access to the following types of data to function correctly:
+1. Web Requests and Network Traffic:
+* The extension monitors and intercepts web requests and responses. This includes URLs, HTTP headers, and network-related information such as requests IDs and timestamps.
+* The extension does not inspect or access the contents of web pages.
+2. Domain Information: 
+* The extension extracts and uses all domain, sub-domain and third party domain names from URLs accessed by user to valide the proper connection is made.
+3. Certificates:
+* The extension retrieves and processes TLS/SSL certificates to verify the authenticity and security of nconnection.
+4. Local Storage:
+* The extension uses local storage to save configurations, logs, and cache certificates and policies.
+## Data Sent to Mapserver
+F-PKi sends the following data to external mapserver for policy validation and certificate verification processes.
+1. Domain Names:
+* The extension sends the main, subdomain and third-party domain names of all the websites accessed by the user to mapserver.
+2. Request Identifiers (STC*)
+* Each web request is assigned a unique request ID, which is sent to mapserver to track and validate the requests. As well as each web request to mapserver exposes the IP of the client.
+3. Certificates:
+* TLS/SSL certificates received from the websites are sent to mapserver.
+4. Request timing and metrics:
+* The extension may send performance metrics such as request initiation time, duration and resource loading times to mapserver.
+## Potential Misuse by Adversaries
+While the data sent to mapserver is essential for validating connections, it can potentially be misused by adversaries if not properly protected:
+1. Tracking User Activity:
+* If an adversary gains access to domain names and IP, they could potentially track or reconstruct the user's browsing activity.
+2. Spoofing:
+* If an adversary is able to spoof or impersonate a mapserver they could provide false validation results, compromising the security of connections.
+## User Agreement
+By installing and using the F-PKI extension you acknowledge and agree that certain data related to your web browsing activity will be processed by our external mapserver. This data processing is required for the extension to function properly. The data sent to the mapserver includes domain names, unique request identifiers, TLS/SSL certificates, IP and request performance metrics.
+Be aware that while the extension takes mesures to secure the data transmitted, including encryption and authentication protocols, there are inherent risks involved with any data transmission over the internet. By using the extension you automatically consent to the collection, transmission, and processing of your data by the extension and map server as described above.
