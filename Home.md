@@ -112,10 +112,6 @@ F-PKi sends the following data to external mapserver for policy validation and c
 * The extension sends the main, subdomain and third-party domain names of all the websites accessed by the user to mapserver.
 2. Request Identifiers (STC*)
 * Each web request is assigned a unique request ID, which is sent to mapserver to track and validate the requests. As well as each web request to mapserver exposes the IP of the client.
-3. Certificates:
-* TLS/SSL certificates received from the websites are sent to mapserver.
-4. Request timing and metrics:
-* The extension may send performance metrics such as request initiation time, duration and resource loading times to mapserver.
 ## Potential Misuse by Adversaries
 While the data sent to mapserver is essential for validating connections, it can potentially be misused by adversaries if not properly protected:
 1. Tracking User Activity:
@@ -123,5 +119,5 @@ While the data sent to mapserver is essential for validating connections, it can
 2. Spoofing:
 * If an adversary is able to spoof or impersonate a mapserver they could provide false validation results, compromising the additional security provided by this extension. It is important to note that the extension will never accept a TLS certificate that would not have been accepted by the browser, leading to strictly stronger security guarantees when using the extension. Even if all mapservers are spoofed by an adversary, in addition to losing the additional security guarantees provided by the extension, the adversary can only launch denial-of-service attacks, e.g., by intercepting and dropping mapserver responses.
 ## User Agreement
-By installing and using the F-PKI extension you acknowledge and agree that certain data related to your web browsing activity will be processed by our external mapserver. This data processing is required for the extension to function properly. The data sent to the mapserver includes domain names, unique request identifiers, TLS/SSL certificates, IP and request performance metrics.
+By installing and using the F-PKI extension you acknowledge and agree that certain data related to your web browsing activity will be processed by our external mapserver. This data processing is required for the extension to function properly. The data sent to the mapserver includes visited domain names, unique request identifiers, and client's IP.
 Be aware that while the extension takes measures to secure the data transmitted, including encryption and authentication protocols, there are inherent risks involved with any data transmission over the Internet. By using the extension you automatically consent to the collection, transmission, and processing of your data by the extension and map server as described above.
